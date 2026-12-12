@@ -1,0 +1,269 @@
+{
+  "tables": {
+    "customers": [
+      "id",
+      "name",
+      "city",
+      "signup_date"
+    ],
+    "order_items": [
+      "id",
+      "order_id",
+      "product_id",
+      "quantity",
+      "unit_price"
+    ],
+    "orders": [
+      "id",
+      "customer_id",
+      "order_date",
+      "total"
+    ],
+    "products": [
+      "id",
+      "name",
+      "category",
+      "price"
+    ]
+  },
+  "stats": {
+    "customers": {
+      "name": "customers",
+      "row_count": 100000,
+      "page_count": 768,
+      "columns": {
+        "id": {
+          "name": "id",
+          "data_type": "integer",
+          "n_distinct": 100000,
+          "null_count": 0,
+          "min_value": 1,
+          "max_value": 100000
+        },
+        "name": {
+          "name": "name",
+          "data_type": "character varying",
+          "n_distinct": 100000,
+          "null_count": 0,
+          "min_value": "Customer 1",
+          "max_value": "Customer 99999"
+        },
+        "city": {
+          "name": "city",
+          "data_type": "character varying",
+          "n_distinct": 20,
+          "null_count": 0,
+          "min_value": "Abbottabad",
+          "max_value": "Sukkur"
+        },
+        "signup_date": {
+          "name": "signup_date",
+          "data_type": "date",
+          "n_distinct": 2557,
+          "null_count": 0,
+          "min_value": "2018-01-01",
+          "max_value": "2024-12-31"
+        }
+      }
+    },
+    "order_items": {
+      "name": "order_items",
+      "row_count": 1500541,
+      "page_count": 9584,
+      "columns": {
+        "id": {
+          "name": "id",
+          "data_type": "integer",
+          "n_distinct": 1500541,
+          "null_count": 0,
+          "min_value": 1,
+          "max_value": 1500541
+        },
+        "order_id": {
+          "name": "order_id",
+          "data_type": "integer",
+          "n_distinct": 500000,
+          "null_count": 0,
+          "min_value": 1,
+          "max_value": 500000
+        },
+        "product_id": {
+          "name": "product_id",
+          "data_type": "integer",
+          "n_distinct": 5000,
+          "null_count": 0,
+          "min_value": 1,
+          "max_value": 5000
+        },
+        "quantity": {
+          "name": "quantity",
+          "data_type": "integer",
+          "n_distinct": 5,
+          "null_count": 0,
+          "min_value": 1,
+          "max_value": 5
+        },
+        "unit_price": {
+          "name": "unit_price",
+          "data_type": "numeric",
+          "n_distinct": 3816,
+          "null_count": 0,
+          "min_value": 2.84,
+          "max_value": 614.56
+        }
+      }
+    },
+    "orders": {
+      "name": "orders",
+      "row_count": 500000,
+      "page_count": 5905,
+      "columns": {
+        "id": {
+          "name": "id",
+          "data_type": "integer",
+          "n_distinct": 500000,
+          "null_count": 0,
+          "min_value": 1,
+          "max_value": 500000
+        },
+        "customer_id": {
+          "name": "customer_id",
+          "data_type": "integer",
+          "n_distinct": 92264,
+          "null_count": 0,
+          "min_value": 1,
+          "max_value": 100000
+        },
+        "order_date": {
+          "name": "order_date",
+          "data_type": "date",
+          "n_distinct": 1096,
+          "null_count": 0,
+          "min_value": "2022-01-01",
+          "max_value": "2024-12-31"
+        },
+        "total": {
+          "name": "total",
+          "data_type": "numeric",
+          "n_distinct": 113640,
+          "null_count": 0,
+          "min_value": 2.84,
+          "max_value": 4302.42
+        }
+      }
+    },
+    "products": {
+      "name": "products",
+      "row_count": 5000,
+      "page_count": 40,
+      "columns": {
+        "id": {
+          "name": "id",
+          "data_type": "integer",
+          "n_distinct": 5000,
+          "null_count": 0,
+          "min_value": 1,
+          "max_value": 5000
+        },
+        "name": {
+          "name": "name",
+          "data_type": "character varying",
+          "n_distinct": 5000,
+          "null_count": 0,
+          "min_value": "Product 1",
+          "max_value": "Product 999"
+        },
+        "category": {
+          "name": "category",
+          "data_type": "character varying",
+          "n_distinct": 10,
+          "null_count": 0,
+          "min_value": "Automotive",
+          "max_value": "Toys"
+        },
+        "price": {
+          "name": "price",
+          "data_type": "numeric",
+          "n_distinct": 3816,
+          "null_count": 0,
+          "min_value": 2.84,
+          "max_value": 614.56
+        }
+      }
+    }
+  },
+  "indexes": [
+    {
+      "name": "customers_pkey",
+      "table": "customers",
+      "columns": [
+        "id"
+      ],
+      "unique": true,
+      "primary": true
+    },
+    {
+      "name": "idx_order_items_order_id",
+      "table": "order_items",
+      "columns": [
+        "order_id"
+      ],
+      "unique": false,
+      "primary": false
+    },
+    {
+      "name": "idx_order_items_product_id",
+      "table": "order_items",
+      "columns": [
+        "product_id"
+      ],
+      "unique": false,
+      "primary": false
+    },
+    {
+      "name": "order_items_pkey",
+      "table": "order_items",
+      "columns": [
+        "id"
+      ],
+      "unique": true,
+      "primary": true
+    },
+    {
+      "name": "idx_orders_customer_id",
+      "table": "orders",
+      "columns": [
+        "customer_id"
+      ],
+      "unique": false,
+      "primary": false
+    },
+    {
+      "name": "idx_orders_order_date",
+      "table": "orders",
+      "columns": [
+        "order_date"
+      ],
+      "unique": false,
+      "primary": false
+    },
+    {
+      "name": "orders_pkey",
+      "table": "orders",
+      "columns": [
+        "id"
+      ],
+      "unique": true,
+      "primary": true
+    },
+    {
+      "name": "products_pkey",
+      "table": "products",
+      "columns": [
+        "id"
+      ],
+      "unique": true,
+      "primary": true
+    }
+  ]
+}

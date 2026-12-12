@@ -87,7 +87,7 @@ def test_projection_pushdown_columns():
         "o": ["o.customer_id", "o.id"],               # order_date was only needed by the filter
         "oi": ["oi.order_id", "oi.product_id", "oi.quantity", "oi.unit_price"],
         "p": ["p.id"],
-    }
+    }   
 
 
 def test_select_star_needs_no_pruning():

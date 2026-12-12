@@ -23,9 +23,10 @@ class ColumnRef:
 class Literal:
     """A constant value: 10, 3.5 or 'Karachi' (dates are kept as strings)."""
     value: Any
-
     def __str__(self) -> str:
-        return f"'{self.value}'" if isinstance(self.value, str) else str(self.value)
+        if isinstance(self.value, str):
+            return "'" + self.value.replace("'", "''") + "'"   # O'Brien -> 'O''Brien'
+        return str(self.value)
 
 
 @dataclass(frozen=True)
