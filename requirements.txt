@@ -1,0 +1,4 @@
+sqlglot
+psycopg2-binary
+pytest
+numpy
