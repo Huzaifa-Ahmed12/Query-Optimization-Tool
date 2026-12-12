@@ -13,8 +13,8 @@ PhysicalPlanner walks a (rewritten) logical plan bottom-up. At every node it:
     Scan  ->  SeqScan  or  IndexScan
     Join  ->  BlockNestedLoop  or  HashJoin  or  IndexNestedLoop     (both orientations)
 
-The JOIN ORDER is still the one in the logical plan. Feature 5 will search
-for a better order, reusing exactly these cost and choice functions.
+The JOIN ORDER is still the one in the logical plan. Feature 5 (join_order.py)
+searches for a better order, reusing exactly these cost and choice functions.
 """
 from dataclasses import dataclass, field, replace
 from typing import Iterator, List, Optional, Tuple
@@ -189,9 +189,17 @@ class PhysicalPlanner:
 
     # ------------------------------------------------------------------ joins
     def _join(self, node: Join) -> PhysNode:
-        p = self.params
         left, right = self._plan(node.left), self._plan(node.right)
-        preds = node.predicates
+        return self.join_phys(left, right, node.predicates, node)
+
+    def join_phys(self, left: PhysNode, right: PhysNode, preds: Tuple[Predicate, ...],
+                  logical: Plan) -> PhysNode:
+        """
+        Best way to join two ALREADY PLANNED inputs: tries every algorithm in both
+        orientations and keeps the cheapest. (Feature 5 calls this for every pair
+        of table groups it considers.)
+        """
+        p = self.params
         out = self.est.join(left.est, right.est, preds)
         n = len(preds)
         cond = " AND ".join(map(str, preds)) if preds else "(no join condition)"
@@ -223,7 +231,7 @@ class PhysicalPlanner:
 
         cands.sort(key=lambda c: c[0])
         cost, _, op, detail, children = cands[0]
-        return PhysNode(op, detail, out, cost, children, node,
+        return PhysNode(op, detail, out, cost, children, logical,
                         [(label, c) for c, label, _, _, _ in cands])
 
     def _index_lookup(self, outer: PhysNode, inner: PhysNode, preds: Tuple[Predicate, ...],
