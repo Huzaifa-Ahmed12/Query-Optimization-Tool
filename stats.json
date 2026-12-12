@@ -155,7 +155,7 @@
     "products": {
       "name": "products",
       "row_count": 5000,
-      "page_count": 64,
+      "page_count": 40,
       "columns": {
         "id": {
           "name": "id",
